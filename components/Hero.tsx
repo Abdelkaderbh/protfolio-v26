@@ -1,14 +1,37 @@
 "use client";
-import React from "react";
-import { PointerHighlight } from "./ui/pointer-highlight";
-import { LayoutTextFlip } from "./ui/layout-text-flip";
-import { motion } from "motion/react";
+
 import Image from "next/image";
-import myPic from "../src/images/MyImg.png";
-import { Linkedin, Instagram, Facebook } from "lucide-react";
 import Link from "next/link";
+import { Facebook, Instagram, Linkedin, ArrowDown, ArrowUpRight } from "lucide-react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import myPic from "../src/images/MyImg.png";
+import { LayoutTextFlip } from "./ui/layout-text-flip";
 
 const Hero = () => {
+  const reduceMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [8, -8]), {
+    stiffness: 140,
+    damping: 18,
+  });
+  const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-10, 10]), {
+    stiffness: 140,
+    damping: 18,
+  });
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - bounds.left) / bounds.width - 0.5);
+    pointerY.set((event.clientY - bounds.top) / bounds.height - 0.5);
+  };
+
+  const resetPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
+
   const handleDownloadCV = () => {
     const link = document.createElement("a");
     link.href = "/documents/Abdelkader_Ben_Hassan_CV.pdf";
@@ -22,114 +45,138 @@ const Hero = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const socialLinks = [
+    {
+      href: "https://www.linkedin.com/in/abdelkader-ben-hassen-bab946202",
+      label: "LinkedIn",
+      icon: <Linkedin aria-hidden="true" />,
+    },
+    {
+      href: "https://www.instagram.com/gadourbenhssen",
+      label: "Instagram",
+      icon: <Instagram aria-hidden="true" />,
+    },
+    {
+      href: "https://www.facebook.com/Gadour.BH",
+      label: "Facebook",
+      icon: <Facebook aria-hidden="true" />,
+    },
+  ];
+
   return (
-    <section
-      id="home"
-      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16 lg:py-20 xl:py-24"
-    >
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-6 sm:gap-8 lg:gap-12 xl:gap-16">
-        {/* Left side - Text content */}
-        <div className="flex-1 w-full text-center lg:text-left">
-          <div className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold tracking-tight">
-            Hello my name is
+    <section id="home" className="hero-section mx-auto w-full max-w-7xl px-6 py-10 sm:px-10 lg:px-14">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+        <motion.div
+          className="relative z-10 text-center lg:text-left"
+          initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.65, ease: "easeOut" }}
+        >
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-1.5 text-xs font-medium tracking-wide text-emerald-200 sm:text-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_12px_#6ee7b7]" />
+            Available for new projects
           </div>
-          <PointerHighlight
-            rectangleClassName="bg-neutral-200 dark:bg-neutral-700 border-neutral-300 dark:border-neutral-600"
-            pointerClassName="text-yellow-500"
+
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.24em] text-slate-400 sm:text-base">
+            Hello, I&apos;m
+          </p>
+          <h1 className="text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl xl:text-7xl">
+            Abdelkader
+            <span className="block bg-gradient-to-r from-emerald-200 via-teal-300 to-cyan-300 bg-clip-text text-transparent">
+              Ben Hassan.
+            </span>
+          </h1>
+
+          <div className="mt-6 flex min-h-12 flex-wrap items-center justify-center gap-x-2 gap-y-1 text-lg font-medium text-slate-300 sm:text-xl lg:justify-start">
+            <span>I build</span>
+            <LayoutTextFlip
+              text=""
+              words={[
+                "thoughtful websites",
+                "full-stack products",
+                "digital experiences",
+              ]}
+            />
+          </div>
+
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base lg:mx-0">
+            Software engineer and full-stack developer focused on creating
+            modern, useful products with a little extra polish.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <button type="button" onClick={scrollToContact} className="hero-primary-button">
+              Let&apos;s talk <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </button>
+            <button type="button" onClick={handleDownloadCV} className="hero-secondary-button">
+              Download CV
+            </button>
+          </div>
+
+          <div className="mt-8 flex items-center justify-center gap-3 lg:justify-start">
+            <span className="mr-1 text-xs uppercase tracking-[0.18em] text-slate-500">Find me</span>
+            {socialLinks.map((social) => (
+              <Link
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="hero-social-link"
+              >
+                {social.icon}
+              </Link>
+            ))}
+          </div>
+        </motion.div>
+
+        <div
+          className="hero-portrait-scene mx-auto w-full max-w-[25rem]"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={resetPointer}
+          onPointerCancel={resetPointer}
+        >
+          <motion.div
+            className="hero-portrait-card"
+            style={reduceMotion ? undefined : { rotateX, rotateY }}
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.8,
+              ease: "easeOut",
+              delay: reduceMotion ? 0 : 0.12,
+            }}
           >
-            <span className="relative z-10 text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold">
-              Abdelkader Ben Hassan
-            </span>
-          </PointerHighlight>
-
-          <motion.div className="relative mt-6 sm:mt-8 md:mt-10 lg:mt-12 flex flex-col items-center justify-start gap-1 text-center lg:items-start lg:text-left sm:flex-row">
-            <span className="whitespace-nowrap mr-0 sm:mr-2 text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold">
-              I&apos;m a
-            </span>
-            <div className="min-w-0 mt-1 sm:mt-0">
-              <LayoutTextFlip
-                text=""
-                words={[
-                  "Software Engineer",
-                  "Full Stack Js Developer",
-                  "WordPress Developer",
-                ]}
-              />
-            </div>
-          </motion.div>
-
-          {/* Social Icons */}
-          <div className="flex gap-2 sm:gap-3 md:gap-4 mt-6 sm:mt-8 md:mt-10 justify-center lg:justify-start">
-            <Link
-              href="https://www.linkedin.com/in/abdelkader-ben-hassen-bab946202"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 sm:p-3 md:p-4 rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all duration-300 hover:scale-110"
-            >
-              <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
-            </Link>
-
-            <Link
-              href="https://www.instagram.com/gadourbenhssen"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 sm:p-3 md:p-4 rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all duration-300 hover:scale-110"
-            >
-              <Instagram className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
-            </Link>
-
-            <Link
-              href="https://www.facebook.com/Gadour.BH"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 sm:p-3 md:p-4 rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all duration-300 hover:scale-110"
-            >
-              <Facebook className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-white" />
-            </Link>
-          </div>
-
-          {/* Buttons */}
-          <div className="flex flex-row gap-3 sm:gap-4 mt-8 sm:mt-10 md:mt-12 justify-center lg:justify-start">
-            <button
-              className="p-[2px] relative cursor-pointer"
-              onClick={scrollToContact}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg" />
-              <div className="px-4 py-2 sm:px-5 sm:py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent text-sm">
-                Contact Me
-              </div>
-            </button>
-
-            <button
-              className="p-[2px] relative cursor-pointer"
-              onClick={handleDownloadCV}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-lg" />
-              <div className="px-4 py-2 sm:px-5 sm:py-2 bg-black rounded-[6px] relative group transition duration-200 text-white hover:bg-transparent text-sm">
-                Download CV
-              </div>
-            </button>
-          </div>
-        </div>
-
-        {/* Right side - Image with circular background */}
-        <div className="flex-1 flex justify-center lg:justify-end order-first lg:order-last mb-6 sm:mb-8 lg:mb-0">
-          <div className="relative">
-            {/* Circular background */}
-            <div className="w-56 h-56 xs:w-64 xs:h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[24rem] lg:h-[24rem] xl:w-[28rem] xl:h-[28rem] rounded-full bg-gradient-to-br from-yellow-400 via-yellow-500 to-orange-500 shadow-xl sm:shadow-2xl"></div>
-
-            {/* Image container - perfectly centered */}
-            <div className="absolute inset-0 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center overflow-hidden">
+            <div className="hero-portrait-glow" />
+            <div className="hero-portrait-image">
               <Image
                 src={myPic}
-                alt="my-picture"
-                className="w-full h-full object-cover object-center"
+                alt="Abdelkader Ben Hassan"
+                className="h-full w-full object-cover object-center"
                 priority
-                sizes="(max-width: 640px) 256px, (max-width: 768px) 320px, (max-width: 1024px) 384px, (max-width: 1280px) 448px, 512px"
+                sizes="(max-width: 768px) 80vw, 400px"
               />
             </div>
-          </div>
+            <div className="hero-portrait-caption">
+              <span className="block text-xs uppercase tracking-[0.2em] text-slate-400">Based in Tunisia</span>
+              <span className="mt-1 block text-sm font-medium text-white">Building for the web</span>
+            </div>
+            <div className="hero-portrait-index" aria-hidden="true">01 / 05</div>
+          </motion.div>
+          {!reduceMotion && (
+            <motion.div
+              className="hero-orbit-dot"
+              aria-hidden="true"
+              animate={{ y: [0, -12, 0], x: [0, 5, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            />
+          )}
         </div>
+      </div>
+
+      <div className="hero-scroll-cue" aria-hidden="true">
+        <ArrowDown className="h-4 w-4" />
+        <span>Explore</span>
       </div>
     </section>
   );

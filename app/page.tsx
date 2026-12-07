@@ -18,7 +18,7 @@ export default function Home() {
           <Contact />
         </HorizontalSections>
       </div>
-      <BackgroundBeams className="fixed inset-0 z-0" />
+      <BackgroundBeams className="fixed inset-0 z-0 opacity-30" />
     </main>
   );
 }
