@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export const BackgroundBeams = React.memo(
@@ -80,44 +79,20 @@ export const BackgroundBeams = React.memo(
           ></path>
 
           {paths.map((path, index) => (
-            <motion.path
+            <path
               key={`path-` + index}
               d={path}
-              stroke={`url(#linearGradient-${index})`}
+              stroke="url(#beam-gradient)"
               strokeOpacity="0.4"
               strokeWidth="0.5"
-            ></motion.path>
+            />
           ))}
           <defs>
-            {paths.map((path, index) => (
-              <motion.linearGradient
-                id={`linearGradient-${index}`}
-                key={`gradient-${index}`}
-                initial={{
-                  x1: "0%",
-                  x2: "0%",
-                  y1: "0%",
-                  y2: "0%",
-                }}
-                animate={{
-                  x1: ["0%", "100%"],
-                  x2: ["0%", "95%"],
-                  y1: ["0%", "100%"],
-                  y2: ["0%", `${93 + Math.random() * 8}%`],
-                }}
-                transition={{
-                  duration: Math.random() * 10 + 10,
-                  ease: "easeInOut",
-                  repeat: Infinity,
-                  delay: Math.random() * 10,
-                }}
-              >
-                <stop stopColor="#18CCFC" stopOpacity="0"></stop>
-                <stop stopColor="#18CCFC"></stop>
-                <stop offset="32.5%" stopColor="#6344F5"></stop>
-                <stop offset="100%" stopColor="#AE48FF" stopOpacity="0"></stop>
-              </motion.linearGradient>
-            ))}
+            <linearGradient id="beam-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop stopColor="#18CCFC" stopOpacity="0" />
+              <stop offset="48%" stopColor="#55d6a6" />
+              <stop offset="100%" stopColor="#AE48FF" stopOpacity="0" />
+            </linearGradient>
 
             <radialGradient
               id="paint0_radial_242_278"

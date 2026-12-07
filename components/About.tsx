@@ -1,8 +1,14 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
+import { ArrowDownToLine, MapPin, Sparkles } from "lucide-react";
 import MyPic from "../src/images/MyImg.png";
+
+const highlights = [
+  ["01", "Thoughtful interfaces"],
+  ["02", "Reliable engineering"],
+  ["03", "Human-first products"],
+];
 
 const About = () => {
   const handleDownloadCV = () => {
@@ -13,86 +19,79 @@ const About = () => {
     link.click();
     document.body.removeChild(link);
   };
-  
+
   return (
-    <section id="about" className="relative py-4 sm:py-5 md:py-6 lg:py-8 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-4 sm:mb-5 md:mb-7">
-          About Me
-        </h2>
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 md:gap-6 lg:gap-8 items-center">
-          {/* Left side - Big picture */}
-          <div className="flex justify-center order-first lg:order-first">
-            <div className="relative w-full max-w-[12rem] sm:max-w-[13rem] md:max-w-[15rem] lg:max-w-[20rem] xl:max-w-[24rem]">
-              {/* Simple background */}
-              <div className="absolute inset-0 bg-blue-100 dark:bg-blue-900/20 rounded-xl sm:rounded-2xl transform -rotate-2 scale-105"></div>
-              <div className="relative overflow-hidden rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl lg:shadow-2xl w-full border-2 border-white dark:border-gray-800">
-                <Image
-                  src={MyPic}
-                  alt="Abdelkader Ben Hassan - Profile Picture"
-                  className="w-full h-auto object-contain md:object-cover object-top hover:scale-[1.02] transition-transform duration-300 rounded-xl sm:rounded-2xl"
-                  sizes="(max-width: 640px) 320px, (max-width: 768px) 384px, (max-width: 1024px) 448px, 512px"
-                  priority
-                  placeholder="blur"
-                />
+    <section id="about" className="w-full overflow-hidden px-6 py-10 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-8 text-center sm:mb-10">
+          <p className="section-kicker">A little about me</p>
+          <h2 className="section-heading">Curious by nature. Builder by choice.</h2>
+        </div>
+
+        <div className="grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div className="relative mx-auto w-full max-w-[22rem]">
+            <div className="absolute -inset-3 -rotate-3 rounded-[2rem] border border-emerald-200/10 bg-emerald-300/[0.03]" />
+            <div className="about-image-frame aspect-[0.88]">
+              <Image
+                src={MyPic}
+                alt="Abdelkader Ben Hassan"
+                className="h-full w-full object-cover object-top"
+                sizes="(max-width: 1024px) 80vw, 350px"
+                placeholder="blur"
+              />
+              <div className="absolute bottom-5 left-5 z-10 flex items-center gap-2 text-sm text-white">
+                <MapPin aria-hidden="true" className="h-4 w-4 text-emerald-200" />
+                Tunisia · Working worldwide
               </div>
+            </div>
+            <div className="about-stat-card absolute -bottom-5 -right-4 z-10 px-4 py-3 sm:-right-8">
+              <span className="block text-lg font-semibold text-emerald-100">01 — 04</span>
+              <span className="mt-0.5 block text-[0.65rem] uppercase tracking-[0.16em] text-slate-400">
+                My approach
+              </span>
             </div>
           </div>
 
-          {/* Right side - Text content */}
-          <div className="space-y-2 sm:space-y-3 md:space-y-4">
-            <div className="space-y-2 sm:space-y-3">
-              <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-semibold text-gray-900 dark:text-white leading-tight">
-                Hello, I&apos;m Abdelkader Ben Hassan
-              </h3>
-              
-              <p className="text-xs sm:text-sm md:text-base lg:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-                I&apos;m a passionate developer with expertise in modern web
-                technologies. I love creating beautiful, functional, and
-                user-friendly applications that solve real-world problems.
-              </p>
-              
-              <p className="text-xs sm:text-sm md:text-base lg:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-                With years of experience in frontend and backend development, I
-                specialize in React, Next.js, TypeScript, and modern web
-                frameworks. I&apos;m always eager to learn new technologies and
-                take on challenging projects.
-              </p>
-              
-              <p className="text-xs sm:text-sm md:text-base lg:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-                When I&apos;m not coding, you can find me exploring new
-                technologies, contributing to open-source projects, or sharing
-                my knowledge with the developer community.
-              </p>
+          <div className="pt-2 lg:pt-0">
+            <div className="mb-5 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-emerald-200">
+              <Sparkles aria-hidden="true" className="h-4 w-4" />
+              The person behind the pixels
+            </div>
+            <h3 className="max-w-2xl text-2xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-3xl">
+              I turn complex ideas into useful, polished digital experiences.
+            </h3>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+              I&apos;m a software engineer and full-stack developer who cares
+              about the details as much as the big picture. I enjoy taking a
+              product from its first sketch to a fast, reliable experience
+              people love using.
+            </p>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+              My work spans modern frontend, backend systems, and thoughtful
+              interface design. I bring curiosity, clear communication, and a
+              practical problem-solving mindset to every collaboration.
+            </p>
+
+            <div className="mt-6 grid gap-2 sm:grid-cols-3">
+              {highlights.map(([number, text]) => (
+                <div
+                  key={number}
+                  className="rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-3"
+                >
+                  <span className="block text-[0.65rem] font-semibold tracking-[0.14em] text-emerald-200">
+                    {number}
+                  </span>
+                  <span className="mt-1 block text-xs font-medium text-slate-200">
+                    {text}
+                  </span>
+                </div>
+              ))}
             </div>
 
-            {/* Skills or highlights */}
-            <div className="space-y-1.5 sm:space-y-2">
-              <h4 className="text-base sm:text-lg md:text-xl lg:text-xl font-semibold text-gray-900 dark:text-white">
-                What I bring to the table:
-              </h4>
-              
-              <ul className="list-disc list-inside space-y-0.5 sm:space-y-1 text-xs sm:text-sm md:text-base lg:text-base text-gray-600 dark:text-gray-300">
-                <li>Full-stack web development</li>
-                <li>Modern JavaScript frameworks</li>
-                <li>UI/UX design principles</li>
-                <li>Problem-solving mindset</li>
-                <li>Continuous learning approach</li>
-              </ul>
-              
-              <div className="pt-1 sm:pt-2">
-                <button
-                  onClick={handleDownloadCV}
-                  className="relative inline-flex h-10 sm:h-11 md:h-12 lg:h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 cursor-pointer w-full sm:w-auto"
-                >
-                  <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
-                  <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950 px-5 sm:px-6 md:px-8 py-2 text-xs sm:text-sm md:text-base font-medium text-white backdrop-blur-3xl">
-                    Download CV
-                  </span>
-                </button>
-              </div>
-            </div>
+            <button type="button" onClick={handleDownloadCV} className="hero-primary-button mt-6">
+              <ArrowDownToLine aria-hidden="true" className="h-4 w-4" />
+              Download my CV
+            </button>
           </div>
         </div>
       </div>

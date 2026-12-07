@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Layers3 } from "lucide-react";
 import { projects } from "@/data/projects";
 
-const Projects = () => {
-  const PROJECTS_PER_PAGE = 3;
-  const [page, setPage] = useState(0);
+const PROJECTS_PER_PAGE = 3;
 
+const Projects = () => {
+  const [page, setPage] = useState(0);
   const totalPages = Math.ceil(projects.length / PROJECTS_PER_PAGE);
 
   const visibleProjects = useMemo(() => {
@@ -14,79 +15,81 @@ const Projects = () => {
     return projects.slice(start, start + PROJECTS_PER_PAGE);
   }, [page]);
 
-  const handlePrev = () => {
-    setPage((prev) => Math.max(prev - 1, 0));
-  };
-
-  const handleNext = () => {
-    setPage((prev) => Math.min(prev + 1, totalPages - 1));
-  };
-
   return (
-    <section id="projects" className="py-2 sm:py-3 md:py-4 lg:py-5">
-      <div className="max-w-7xl mx-auto px-2 sm:px-3 lg:px-4">
-        <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center mb-2 sm:mb-3 md:mb-4">
-          Projects
-        </h2>
-        <h4 className="text-center text-xs sm:text-sm md:text-sm text-gray-600 dark:text-gray-300 mb-2 sm:mb-3 md:mb-4 max-w-3xl mx-auto leading-relaxed">
-          The list of my latest contributed projects. You can visit the project
-          link by clicking the open project button inside each card.
-        </h4>
-
-        <div className="mb-2 sm:mb-3 flex items-center justify-center gap-3">
-          <button
-            type="button"
-            onClick={handlePrev}
-            disabled={page === 0}
-            className="rounded-md border border-white/20 bg-black/40 px-3 py-1.5 text-xs sm:text-sm text-white transition hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Previous
-          </button>
-          <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-            {page + 1} / {totalPages}
-          </span>
-          <button
-            type="button"
-            onClick={handleNext}
-            disabled={page === totalPages - 1}
-            className="rounded-md border border-white/20 bg-black/40 px-3 py-1.5 text-xs sm:text-sm text-white transition hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Next
-          </button>
+    <section id="projects" className="w-full px-6 py-8 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-6 text-center sm:mb-8">
+          <p className="section-kicker">Selected work</p>
+          <h2 className="section-heading">A few things I&apos;ve brought to life.</h2>
+          <p className="section-description">
+            Real-world ideas, built with care. Explore a selection of products
+            and experiments I&apos;ve worked on.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-5">
-          {visibleProjects.map((project, index) => (
-            <div
-              key={`${project.title}-${index}`}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black/40 p-4 sm:p-5 shadow-[0_12px_30px_rgba(0,0,0,0.35)] backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:shadow-[0_16px_42px_rgba(0,0,0,0.45)]"
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <div className="inline-flex items-center gap-2 text-xs text-slate-400">
+            <Layers3 aria-hidden="true" className="h-4 w-4 text-emerald-200" />
+            <span>{String(projects.length).padStart(2, "0")} projects</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="min-w-12 text-center font-mono text-xs text-slate-400" aria-live="polite">
+              {String(page + 1).padStart(2, "0")} / {String(totalPages).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={() => setPage((current) => Math.max(current - 1, 0))}
+              disabled={page === 0}
+              aria-label="Previous projects"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-emerald-200/30 hover:text-emerald-100 disabled:cursor-not-allowed disabled:opacity-30"
             >
-              <div className="pointer-events-none absolute inset-0 opacity-25 transition-opacity duration-300 group-hover:opacity-40">
-                <div
-                  className={`h-full w-full bg-gradient-to-br ${project.gradient}`}
-                />
-              </div>
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setPage((current) => Math.min(current + 1, totalPages - 1))}
+              disabled={page === totalPages - 1}
+              aria-label="Next projects"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-slate-300 transition hover:border-emerald-200/30 hover:text-emerald-100 disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
 
-              <div className="relative z-10 flex h-full min-h-[12rem] flex-col justify-between gap-4">
-                <div>
-                  <h3 className="font-semibold text-sm sm:text-base md:text-lg text-white leading-tight">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-[11px] sm:text-xs md:text-sm text-slate-200/85 leading-relaxed">
-                    {project.description}
-                  </p>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {visibleProjects.map((project, index) => (
+            <article key={project.title} className="project-card group">
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-gradient-to-br ${project.gradient} opacity-[0.13] blur-3xl transition duration-500 group-hover:opacity-25`}
+              />
+              <div className="relative">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="font-mono text-xs tracking-[0.14em] text-emerald-100/55">
+                    0{page * PROJECTS_PER_PAGE + index + 1}
+                  </span>
+                  <span className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.14em] text-slate-400">
+                    Featured work
+                  </span>
                 </div>
-
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-fit items-center rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs sm:text-sm font-medium text-white transition hover:border-white/40 hover:bg-white/20"
-                >
-                  Open project
-                </a>
+                <h3 className="text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl">
+                  {project.title}
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-slate-400">
+                  {project.description}
+                </p>
               </div>
-            </div>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative mt-7 inline-flex w-fit items-center gap-2 text-sm font-medium text-emerald-100 transition group-hover:text-white"
+              >
+                Explore project
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </article>
           ))}
         </div>
       </div>

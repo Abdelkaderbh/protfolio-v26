@@ -4,6 +4,7 @@ import React from "react";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Label } from "./ui/label";
+import { ArrowUpRight, Mail, MapPin, Sparkles } from "lucide-react";
 
 const Contact = () => {
   const [form, setForm] = React.useState({
@@ -57,121 +58,133 @@ const Contact = () => {
   }
 
   return (
-    <section id="contact" className="py-2 sm:py-3 md:py-4 lg:py-5">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-center mb-2 sm:mb-3 md:mb-4">
-          Contact Me
-        </h2>
-        <p className="text-center text-xs sm:text-sm md:text-sm lg:text-base text-gray-600 dark:text-gray-300 mb-2 sm:mb-3 md:mb-4 max-w-2xl mx-auto leading-relaxed">
-          Have a question, project idea, or just want to say hi? Fill out the
-          form below and I&apos;ll get back to you as soon as possible.
-        </p>
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-2 sm:space-y-3 md:space-y-4 max-w-xl mx-auto p-2.5 sm:p-3 md:p-4 lg:p-5 border border-gray-300 dark:border-gray-600 rounded-xl sm:rounded-2xl shadow-lg sm:shadow-xl bg-gray-50 dark:bg-gray-800/80 backdrop-blur-lg"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3 md:gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="name" className="text-xs sm:text-sm md:text-base">
-                Name<span className="text-red-500">*</span>
-              </Label>
-              <Input
-                id="name"
-                placeholder="Your name"
-                value={form.name}
-                onChange={(e) => setForm({ ...form, name: e.target.value })}
-                aria-invalid={!!errors.name}
-                className="h-8 sm:h-9 md:h-10 text-xs sm:text-sm md:text-base"
-              />
-              {errors.name && (
-                <p className="text-xs sm:text-sm text-red-500">{errors.name}</p>
-              )}
+    <section id="contact" className="w-full px-6 py-8 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-6 text-center">
+          <p className="section-kicker">Let&apos;s make it happen</p>
+          <h2 className="section-heading">Have a good one in mind?</h2>
+        </div>
+
+        <div className="grid overflow-hidden rounded-[1.5rem] border border-emerald-100/10 bg-[#0b1110]/75 shadow-[0_24px_70px_rgba(0,0,0,0.28)] lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="relative overflow-hidden border-b border-emerald-100/10 p-6 sm:p-8 lg:border-b-0 lg:border-r lg:p-10">
+            <div className="pointer-events-none absolute -left-24 -top-20 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
+            <div className="relative">
+              <span className="mb-6 inline-grid h-11 w-11 place-items-center rounded-2xl border border-emerald-200/20 bg-emerald-300/[0.08] text-emerald-100">
+                <Sparkles aria-hidden="true" className="h-5 w-5" />
+              </span>
+              <h3 className="text-2xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-3xl">
+                Let&apos;s build something meaningful.
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-slate-400">
+                Tell me what you&apos;re working on. I&apos;m always happy to
+                talk through an idea, a challenge, or a new collaboration.
+              </p>
+
+              <div className="mt-7 space-y-4">
+                <a
+                  href="mailto:gaderbh2@gmail.com"
+                  className="group flex items-center gap-3 text-sm text-slate-200 transition hover:text-emerald-100"
+                >
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-emerald-200">
+                    <Mail aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <span className="block text-[0.65rem] uppercase tracking-[0.15em] text-slate-500">Email me</span>
+                    <span className="mt-1 block">gaderbh2@gmail.com</span>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" className="ml-auto h-4 w-4 opacity-50 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </a>
+                <div className="flex items-center gap-3 text-sm text-slate-300">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-emerald-200">
+                    <MapPin aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  <span>
+                    <span className="block text-[0.65rem] uppercase tracking-[0.15em] text-slate-500">Based in</span>
+                    <span className="mt-1 block">Tunisia · Available worldwide</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4 p-6 sm:p-8 lg:p-10">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="name" className="text-xs font-medium text-slate-300">
+                  Your name <span className="text-emerald-200">*</span>
+                </Label>
+                <Input
+                  id="name"
+                  placeholder="Jane Smith"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                />
+                {errors.name && <p id="name-error" className="text-xs text-rose-300">{errors.name}</p>}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email" className="text-xs font-medium text-slate-300">
+                  Email address <span className="text-emerald-200">*</span>
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                />
+                {errors.email && <p id="email-error" className="text-xs text-rose-300">{errors.email}</p>}
+              </div>
             </div>
             <div className="space-y-2">
-              <Label
-                htmlFor="email"
-                className="text-xs sm:text-sm md:text-base"
+              <Label htmlFor="subject" className="text-xs font-medium text-slate-300">
+                Subject <span className="text-emerald-200">*</span>
+              </Label>
+              <Input
+                id="subject"
+                placeholder="What would you like to build?"
+                value={form.subject}
+                onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                aria-invalid={!!errors.subject}
+                aria-describedby={errors.subject ? "subject-error" : undefined}
+              />
+              {errors.subject && <p id="subject-error" className="text-xs text-rose-300">{errors.subject}</p>}
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="message" className="text-xs font-medium text-slate-300">
+                Your message <span className="text-emerald-200">*</span>
+              </Label>
+              <Textarea
+                id="message"
+                placeholder="A little about your project..."
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? "message-error" : undefined}
+              />
+              {errors.message && <p id="message-error" className="text-xs text-rose-300">{errors.message}</p>}
+            </div>
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <button
+                type="submit"
+                disabled={status === "submitting"}
+                className="hero-primary-button disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Email<span className="text-red-500">*</span>
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                aria-invalid={!!errors.email}
-                className="h-8 sm:h-9 md:h-10 text-xs sm:text-sm md:text-base"
-              />
-              {errors.email && (
-                <p className="text-xs sm:text-sm text-red-500">
-                  {errors.email}
-                </p>
+                {status === "submitting" ? "Sending..." : "Send a message"}
+                {status !== "submitting" && <ArrowUpRight aria-hidden="true" className="h-4 w-4" />}
+              </button>
+              {status === "success" && (
+                <p role="status" className="text-sm font-medium text-emerald-200">{serverMessage}</p>
+              )}
+              {status === "error" && (
+                <p role="alert" className="text-sm font-medium text-rose-300">{serverMessage}</p>
               )}
             </div>
-          </div>
-          <div className="space-y-2">
-            <Label
-              htmlFor="subject"
-              className="text-xs sm:text-sm md:text-base"
-            >
-              Subject<span className="text-red-500">*</span>
-            </Label>
-            <Input
-              id="subject"
-              placeholder="What is this about?"
-              value={form.subject}
-              onChange={(e) => setForm({ ...form, subject: e.target.value })}
-              aria-invalid={!!errors.subject}
-              className="h-8 sm:h-9 md:h-10 text-xs sm:text-sm md:text-base"
-            />
-            {errors.subject && (
-              <p className="text-xs sm:text-sm text-red-500">
-                {errors.subject}
-              </p>
-            )}
-          </div>
-          <div className="space-y-2">
-            <Label
-              htmlFor="message"
-              className="text-xs sm:text-sm md:text-base"
-            >
-              Message<span className="text-red-500">*</span>
-            </Label>
-            <Textarea
-              id="message"
-              placeholder="Write your message..."
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              aria-invalid={!!errors.message}
-              className="min-h-[72px] sm:min-h-[84px] md:min-h-[96px] text-xs sm:text-sm md:text-base resize-none"
-            />
-            {errors.message && (
-              <p className="text-xs sm:text-sm text-red-500">
-                {errors.message}
-              </p>
-            )}
-          </div>
-          <div className="pt-1 sm:pt-1.5 md:pt-2">
-            <button
-              type="submit"
-              disabled={status === "submitting"}
-              className="w-full sm:w-auto relative inline-flex items-center justify-center rounded-md sm:rounded-lg bg-blue-600 px-4 sm:px-5 md:px-6 py-1.5 sm:py-2 md:py-2.5 text-xs sm:text-sm md:text-base font-medium text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500 disabled:opacity-60 disabled:cursor-not-allowed hover:bg-blue-500"
-            >
-              {status === "submitting" ? "Sending..." : "Send Message"}
-            </button>
-          </div>
-          {status === "success" && (
-            <p className="text-xs sm:text-sm md:text-base font-medium text-green-600">
-              {serverMessage}
-            </p>
-          )}
-          {status === "error" && (
-            <p className="text-xs sm:text-sm md:text-base font-medium text-red-600">
-              {serverMessage}
-            </p>
-          )}
-        </form>
+          </form>
+        </div>
       </div>
     </section>
   );

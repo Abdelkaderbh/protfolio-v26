@@ -124,7 +124,7 @@ export default function HorizontalSections({
         onClick={goPrev}
         disabled={activeIndex === 0}
         aria-label="Previous section"
-        className="absolute left-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-black/45 px-3 py-2 text-white backdrop-blur transition hover:bg-black/65 disabled:cursor-not-allowed disabled:opacity-40"
+        className="horizontal-nav-button absolute left-3 top-1/2 z-30 -translate-y-1/2"
       >
         <ChevronLeft />
       </button>
@@ -134,7 +134,7 @@ export default function HorizontalSections({
         onClick={goNext}
         disabled={activeIndex === panels.length - 1}
         aria-label="Next section"
-        className="absolute right-3 top-1/2 z-30 -translate-y-1/2 rounded-full border border-white/20 bg-black/45 px-3 py-2 text-white backdrop-blur transition hover:bg-black/65 disabled:cursor-not-allowed disabled:opacity-40"
+        className="horizontal-nav-button absolute right-3 top-1/2 z-30 -translate-y-1/2"
       >
         <ChevronRight />
       </button>

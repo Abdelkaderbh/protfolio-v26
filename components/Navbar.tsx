@@ -13,44 +13,51 @@ const Navbar = () => {
     {
       title: "Home",
       icon: (
-        <IconHome className="h-full w-full text-neutral-500 dark:text-neutral-300" />
+        <IconHome className="h-full w-full text-emerald-200" />
       ),
       href: "#home",
     },
     {
       title: "Services",
       icon: (
-        <IconHeartHandshake className="h-full w-full text-neutral-500 dark:text-neutral-300" />
+        <IconHeartHandshake className="h-full w-full text-emerald-200" />
       ),
       href: "#services",
     },
     {
       title: "About",
       icon: (
-        <IconUser className="h-full w-full text-neutral-500 dark:text-neutral-300" />
+        <IconUser className="h-full w-full text-emerald-200" />
       ),
       href: "#about",
     },
     {
       title: "Projects",
       icon: (
-        <IconBriefcase className="h-full w-full text-neutral-500 dark:text-neutral-300" />
+        <IconBriefcase className="h-full w-full text-emerald-200" />
       ),
       href: "#projects",
     },
     {
       title: "Contact",
       icon: (
-        <IconMail className="h-full w-full text-neutral-500 dark:text-neutral-300" />
+        <IconMail className="h-full w-full text-emerald-200" />
       ),
       href: "#contact",
     },
   ];
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-50 transform -translate-x-1/2">
-      <FloatingDock items={navItems} />
-    </div>
+    <nav
+      aria-label="Main navigation"
+      className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2"
+    >
+      <FloatingDock
+        items={navItems}
+        desktopClassName="border border-emerald-100/10 bg-[#0b1110]/80 shadow-[0_12px_42px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+        mobileClassName="rounded-full border border-emerald-100/15 bg-[#0b1110]/85 p-1 shadow-[0_12px_42px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+      />
+    </nav>
   );
 };
 

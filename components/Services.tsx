@@ -66,12 +66,17 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-4 sm:py-5 md:py-6 lg:py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-3 sm:mb-4 md:mb-6 mt-1 sm:mt-2 md:mt-3">
-          Services
-        </h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 md:gap-4 relative z-10 py-1 sm:py-2 md:py-3">
+    <section id="services" className="w-full px-6 py-8 sm:px-10 lg:px-14">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-6 text-center sm:mb-8">
+          <p className="section-kicker">What I can do</p>
+          <h2 className="section-heading">Crafted to move your ideas forward.</h2>
+          <p className="section-description">
+            A thoughtful mix of engineering, design sensibility, and dependable
+            delivery — tailored to your project.
+          </p>
+        </div>
+        <div className="relative z-10 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {features.map((feature, index) => (
             <Feature key={feature.title} {...feature} index={index} />
           ))}
