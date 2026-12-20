@@ -5,6 +5,8 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import { BackgroundBeams } from "@/components/ui/background-beams";
 import HorizontalSections from "@/components/HorizontalSections";
+import { Analytics } from '@vercel/analytics/next';
+
 
 export default function Home() {
   return (
@@ -19,6 +21,7 @@ export default function Home() {
         </HorizontalSections>
       </div>
       <BackgroundBeams className="fixed inset-0 z-0 opacity-30" />
+      <Analytics />
     </main>
   );
 }
