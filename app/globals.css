@@ -70,10 +70,8 @@ body::before {
 .snowflake {
   position: absolute;
   top: -20px;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 12px;
-  line-height: 1;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.38);
+  color: rgba(219, 241, 255, 0.72);
+  filter: drop-shadow(0 0 5px rgba(186, 230, 253, 0.45));
   animation-name: snowfall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;

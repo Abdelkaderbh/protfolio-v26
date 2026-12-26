@@ -70,7 +70,7 @@ const Projects = () => {
                     0{page * PROJECTS_PER_PAGE + index + 1}
                   </span>
                   <span className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.14em] text-slate-400">
-                    Featured work
+                    {project.category ?? "Featured work"}
                   </span>
                 </div>
                 <h3 className="text-xl font-semibold tracking-[-0.03em] text-white sm:text-2xl">
@@ -86,7 +86,7 @@ const Projects = () => {
                 rel="noopener noreferrer"
                 className="relative mt-7 inline-flex w-fit items-center gap-2 text-sm font-medium text-emerald-100 transition group-hover:text-white"
               >
-                Explore project
+                {project.linkType === "demo" ? "Live demo" : "GitHub repo"}
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </article>
